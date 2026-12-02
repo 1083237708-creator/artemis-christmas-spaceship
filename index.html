@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b11" />
+    <meta name="description" content="在阿尔忒弥斯号打开圣诞礼盒，穿过舷窗寻找深空里的圣诞节。" />
+    <link rel="icon" href="data:," />
+    <title>阿尔忒弥斯 · 圣诞深空号</title>
+  </head>
+  <body>
+    <main id="experience" aria-label="阿尔忒弥斯圣诞深空号">
+      <div id="viewport"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="safe" class="safe-frame" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="crosshair" hidden aria-hidden="true"></div>
+      <div id="interaction-prompt" aria-hidden="true"><span>点击</span><i>·</i><span id="interaction-action"></span></div>
+      <div id="notice" role="status" hidden></div>
+      <header class="masthead hud">
+        <div class="identity">
+          <span class="mark" aria-hidden="true">✧</span>
+          <div>
+            <div class="mission">ARTEMIS / CHRISTMAS VOYAGE</div>
+            <h1>阿尔忒弥斯<span> · </span>圣诞深空号</h1>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button id="director" title="播放 22 秒自动导演演示" aria-pressed="false">
+            <span class="glyph" aria-hidden="true">▷</span><span>9:16 导演演示</span>
+          </button>
+          <button id="director-wide" title="播放 24 秒宽银幕导演演示" aria-pressed="false">
+            <span class="glyph" aria-hidden="true">▷</span><span>16:9 导演演示</span>
+          </button>
+          <button id="frame" title="切换全画幅、9:16、16:9 安全框" aria-label="安全框 · 全画幅" aria-pressed="false">
+            <span class="frame-icon" aria-hidden="true"></span><span id="frame-label">全画幅</span>
+          </button>
+          <button id="roam" title="沉浸漫游 (F)，Esc 退出" aria-pressed="false">
+            <span>漫游</span><kbd>F</kbd>
+          </button>
+        </div>
+      </header>
+      <footer class="console hud">
+        <div class="status">
+          <span class="status-dot"></span><span id="status" aria-live="polite">圣诞舱</span
+          ><span class="status-divider"></span><span id="hint">点选舱内物件</span>
+        </div>
+        <div class="actions" aria-label="飞船控制">
+          <button id="gift" title="拆礼盒 (Space)">
+            <span class="gift-icon" aria-hidden="true"></span><span>拆礼盒</span><kbd>Space</kbd>
+          </button>
+          <button id="gravity" title="失重模式 (G)" aria-pressed="false">
+            <span class="glyph" aria-hidden="true">✧</span><span>失重</span><kbd>G</kbd>
+          </button>
+          <button id="voyage" title="穿窗 (V)" aria-pressed="false">
+            <span class="window-icon" aria-hidden="true"></span><span id="voyage-label">穿窗</span><kbd>V</kbd>
+          </button>
+          <button id="wire" title="工程视图 (E)" aria-pressed="false">
+            <span>工程</span><kbd>E</kbd>
+          </button>
+          <button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面">
+            <span class="eye-icon" aria-hidden="true"></span><kbd>H</kbd>
+          </button>
+        </div>
+        <progress id="timeline" max="22" value="0" hidden aria-label="导演演示进度"></progress>
+      </footer>
+      <button id="restore" aria-label="恢复界面" title="恢复界面 (H)" hidden></button>
+      <div id="loading" class="loading" role="status"><span>✧</span> 正在点亮圣诞舱</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

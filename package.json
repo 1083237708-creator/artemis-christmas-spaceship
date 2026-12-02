@@ -1,0 +1,26 @@
+{
+  "name": "artemis-christmas-voyage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "models:v4": "node scripts/optimize-v4-models.mjs",
+    "verify:v4": "node scripts/verify-v4.cjs"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.4.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.6",
+    "vite": "7.3.8"
+  }
+}
