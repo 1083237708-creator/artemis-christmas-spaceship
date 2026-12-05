@@ -16,6 +16,7 @@ import { makeDeckReflection } from './deck-reflection.js';
 import { createAudio } from './audio.js';
 import { v, cube, orb, mesh, group } from './geometry.js';
 import './style.css';
+import './mobile-controls.js';
 
 const dom = (id) => document.getElementById(id);
 const mount = dom('viewport'),
@@ -473,6 +474,25 @@ async function run() {
       audio.play('mini');
     }
   }
+  window.addEventListener('artemis:move', (event) => {
+    flight.control(event.detail.code, event.detail.on);
+    if (event.detail.on) { cancelDirector(); filmStill = false; }
+  });
+  window.addEventListener('artemis:look', (event) => {
+    if (flight.pickingCabin && !directing) {
+      flight.lookAround(event.detail.dx, event.detail.dy, lookScale());
+      cancelDirector();
+      filmStill = false;
+    }
+  });
+  window.addEventListener('artemis:action', (event) => {
+    const action = event.detail.action;
+    if (action === 'crouch') act('crouch');
+    else if (['gift', 'gravity', 'voyage', 'wire'].includes(action)) act(action);
+  });
+  window.addEventListener('artemis:select', () => {
+    if (started && flight.pickingCabin && !directing) select(hit(centerAim));
+  });
   let down = null;
   const lookScale = () => Math.min(mount.clientWidth, mount.clientHeight);
   function stopGesture() {
