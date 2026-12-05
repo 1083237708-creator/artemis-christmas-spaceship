@@ -35,7 +35,9 @@ async function run() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new T.WebGLRenderer({
     antialias: false,
-    powerPreference: 'high-performance',
+    powerPreference: 'default',
+    failIfMajorPerformanceCaveat: false,
+    stencil: false,
     alpha: false,
   });
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -964,6 +966,7 @@ async function run() {
 }
 run().catch((error) => {
   console.error(error);
-  loading.textContent = '圣诞舱启动失败，请使用支持 WebGL 2 的浏览器并刷新。';
+  const reason = error?.message ? String(error.message).slice(0, 180) : '未知错误';
+  loading.textContent = '启动失败：' + reason + '。请刷新重试；若仍失败，请截图反馈。';
   root.dataset.ready = 'error';
 });
