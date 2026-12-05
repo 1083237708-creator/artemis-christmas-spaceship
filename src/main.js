@@ -942,9 +942,14 @@ async function run() {
   }
   camera.updateMatrixWorld();
   scene.updateMatrixWorld(true);
-  // Decoding is complete here. Spark submits each scan when its parcel opens.
-  await spark.update({ scene, camera });
-  await renderer.compileAsync(scene, camera);
+  // Mobile Safari can stall while Spark decodes splats or compileAsync prewarms
+  // every shader. Keep the core ship interactive first; desktop retains full prewarm.
+  if (mobile) {
+    spark.visible = false;
+  } else {
+    await spark.update({ scene, camera });
+    await renderer.compileAsync(scene, camera);
+  }
   draw(performance.now());
   loading.hidden = true;
   started = true;
