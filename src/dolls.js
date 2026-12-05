@@ -28,7 +28,37 @@ function addGlow(part, region, transform) {
 
 export async function makeDoll(root, spec) {
   const url = import.meta.env.BASE_URL + 'models/doll_' + spec.kind + '.glb';
-  const { scene } = await loader.loadAsync(url);
+  let scene;
+  try {
+    ({ scene } = await loader.loadAsync(url));
+  } catch (error) {
+    // Keep the cabin usable when a large GLB cannot be fetched on mobile networks.
+    const fallback = new T.Group();
+    const palette = [spec.palette?.[0] ?? '#9b5148', spec.palette?.[1] ?? '#e5c18b'];
+    const body = new T.Mesh(new T.SphereGeometry(0.31, 20, 16), new T.MeshStandardMaterial({ color: palette[0], roughness: 0.82 }));
+    body.position.y = 0.34;
+    fallback.add(body);
+    const head = new T.Mesh(new T.SphereGeometry(0.22, 20, 16), new T.MeshStandardMaterial({ color: '#e8c9a7', roughness: 0.88 }));
+    head.position.y = 0.73;
+    fallback.add(head);
+    const hat = new T.Mesh(new T.ConeGeometry(0.16, 0.25, 12), new T.MeshStandardMaterial({ color: palette[1], roughness: 0.76 }));
+    hat.position.y = 1.0;
+    fallback.add(hat);
+    const eyeMat = new T.MeshBasicMaterial({ color: '#241a18' });
+    for (const x of [-0.075, 0.075]) {
+      const eye = new T.Mesh(new T.SphereGeometry(0.018, 8, 8), eyeMat);
+      eye.position.set(x, 0.76, 0.19);
+      fallback.add(eye);
+    }
+    root.add(fallback);
+    fallback.scale.setScalar(spec.span ?? 1);
+    fallback.visible = false;
+    return {
+      source: 'procedural-fallback', model: fallback, count: 0,
+      dimensions: [0.62, 1.12, 0.62], alignedMinY: 0, wire: false,
+      update(form, wire) { fallback.visible = form >= 0; },
+    };
+  }
   scene.updateMatrixWorld(true);
   const sourceBounds = new T.Box3().setFromObject(scene, true);
   const size = sourceBounds.getSize(v());
