@@ -54,20 +54,6 @@ stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercanc
 root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
  const action=b.dataset.action;if(action==='reset'){release();return;}emit('action',{action});
 }));
-let lookPointer=null,lastLook=null;
-const canvas=()=>document.querySelector('#viewport canvas');
-document.addEventListener('pointerdown',e=>{
- if(!matchMedia('(pointer:coarse)').matches||e.target.closest('#mobile-pad'))return;
- if(e.clientX<innerWidth*.43)return;
- lookPointer=e.pointerId;lastLook={x:e.clientX,y:e.clientY};
-},{passive:true});
-document.addEventListener('pointermove',e=>{
- if(e.pointerId!==lookPointer||!lastLook)return;
- const dx=e.clientX-lastLook.x,dy=e.clientY-lastLook.y;lastLook={x:e.clientX,y:e.clientY};
- emit('look',{dx,dy});
-},{passive:true});
-function endLook(e){if(e.pointerId===lookPointer){lookPointer=null;lastLook=null;}}
-document.addEventListener('pointerup',endLook);document.addEventListener('pointercancel',endLook);
 let stream=null,landmarker=null,lastVideoTime=-1,lastHand=null,lastPinch=0,raf=0;
 const cameraButton=root.querySelector('#mp-camera');
 cameraButton.addEventListener('click',async()=>{
