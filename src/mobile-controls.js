@@ -65,7 +65,7 @@ cameraButton.addEventListener('click',async()=>{
   status.textContent='正在加载手掌识别模型…';
   const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
   const files=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-  landmarker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+  const options={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5};try{landmarker=await vision.HandLandmarker.createFromOptions(files,options);}catch{options.baseOptions.delegate='CPU';landmarker=await vision.HandLandmarker.createFromOptions(files,options);}
   cameraButton.textContent='关闭手势识别';status.textContent='摄像头已连接，等待手掌进入画面';processFrame();
  }catch(err){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}status.textContent='启动失败：'+(err?.name==='NotAllowedError'?'请在 Safari 允许摄像头权限':String(err?.message||err).slice(0,70));cameraButton.textContent='重试手势识别';}
  finally{cameraButton.disabled=false;}
