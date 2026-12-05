@@ -184,7 +184,34 @@ export async function makeGiftBurst(deathRoot, size, palette, seed) {
 
 export async function makeGiftSplat(root, span) {
   const birth = animation(root.position, true);
-  const { packed: plush, dimensions, alignedMinY } = await requestPlush('woobles', birth.modifier, span);
+  let plush, dimensions, alignedMinY;
+  try {
+    ({ packed: plush, dimensions, alignedMinY } = await requestPlush('woobles', birth.modifier, span));
+  } catch (error) {
+    // The large SPZ asset may fail to download on iOS Safari or constrained networks.
+    const model = new T.Group();
+    const fur = new T.MeshStandardMaterial({ color: '#d9b98f', roughness: 0.9 });
+    const scarf = new T.MeshStandardMaterial({ color: '#9b343b', roughness: 0.8 });
+    const body = new T.Mesh(new T.SphereGeometry(0.34, 20, 16), fur);
+    body.position.y = 0.36;
+    model.add(body);
+    const head = new T.Mesh(new T.SphereGeometry(0.23, 20, 16), fur);
+    head.position.y = 0.78;
+    model.add(head);
+    const hat = new T.Mesh(new T.ConeGeometry(0.17, 0.3, 12), scarf);
+    hat.position.y = 1.02;
+    model.add(hat);
+    const band = new T.Mesh(new T.TorusGeometry(0.23, 0.045, 8, 24), scarf);
+    band.position.y = 0.59;
+    model.add(band);
+    root.add(model);
+    model.visible = false;
+    return {
+      source: 'procedural-fallback', model, dimensions: [0.68, 1.2, 0.68],
+      alignedMinY: 0, count: 0,
+      update(form) { model.visible = form >= 0; },
+    };
+  }
   root.add(plush);
   plush.updateGenerator();
   const cloud = pointsFor(plush);
