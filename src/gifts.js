@@ -492,6 +492,7 @@ function contact(scene, map, x, z, w, d, opacity = 0.9) {
   return part;
 }
 export async function makeGifts(scene) {
+  const mobile = matchMedia('(pointer:coarse)').matches;
   const shadows = shadowMap();
   const beads = makeBeadField(scene);
   const sparks = makeSparks(scene);
@@ -513,7 +514,7 @@ export async function makeGifts(scene) {
     const shade = contact(scene, shadows, base.x, base.z, spec.size[0] * 1.68, spec.size[2] * 1.63);
     shade.position.y = base.y + 0.004;
     const [burst, reveal] = await Promise.all([
-      makeGiftBurst(deathRoot, spec.size, spec.palette, 60 + index * 6),
+      makeGiftBurst(deathRoot, spec.size, spec.palette, 60 + index * 6, mobile),
       spec.kind === 'woobles' ? makeGiftSplat(actor, spec.span) : makeDoll(actor, spec),
     ]);
     return {
