@@ -159,20 +159,28 @@ async function requestPlush(kind, modifier, span) {
 
 export async function makeGiftBurst(deathRoot, size, palette, seed) {
   const death = animation(deathRoot.position, false);
-  const shrapnel = new SplatMesh({
-    packedSplats: giftCloud(size, palette, seed),
-    worldModifier: death.modifier,
-    editable: false,
-    raycastable: false,
-    enableLod: false,
-  });
-  deathRoot.add(shrapnel);
-  await shrapnel.initialized;
-  shrapnel.updateGenerator();
-  shrapnel.visible = false;
+  let shrapnel;
+  try {
+    shrapnel = new SplatMesh({
+      packedSplats: giftCloud(size, palette, seed),
+      worldModifier: death.modifier,
+      editable: false,
+      raycastable: false,
+      enableLod: false,
+    });
+    deathRoot.add(shrapnel);
+    await shrapnel.initialized;
+    shrapnel.updateGenerator();
+    shrapnel.visible = false;
+  } catch (error) {
+    // Splat initialization is optional; never let it block the whole cabin on iOS.
+    shrapnel?.dispose?.();
+    shrapnel = null;
+  }
   return {
     shrapnel,
     update(explode, wire) {
+      if (!shrapnel) return;
       shrapnel.visible = explode >= 0 && !wire;
       if (death.prog.value !== explode) {
         death.prog.value = explode;
