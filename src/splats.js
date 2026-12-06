@@ -157,7 +157,8 @@ async function requestPlush(kind, modifier, span) {
   }
 }
 
-export async function makeGiftBurst(deathRoot, size, palette, seed) {
+export async function makeGiftBurst(deathRoot, size, palette, seed, disabled = false) {
+  if (disabled) return { shrapnel: { visible: false }, update() {} };
   const death = animation(deathRoot.position, false);
   let shrapnel;
   try {
@@ -194,6 +195,7 @@ export async function makeGiftSplat(root, span) {
   const birth = animation(root.position, true);
   let plush, dimensions, alignedMinY;
   try {
+    if (matchMedia('(pointer:coarse)').matches) throw new Error('Using lightweight mobile plush fallback');
     ({ packed: plush, dimensions, alignedMinY } = await requestPlush('woobles', birth.modifier, span));
   } catch (error) {
     // The large SPZ asset may fail to download on iOS Safari or constrained networks.
