@@ -56,16 +56,18 @@ async function run() {
   scene.environmentIntensity = 0.126;
   room.dispose();
   envgen.dispose();
-  const spark = new SparkRenderer({
+  // Keep Gaussian-splat rendering off mobile Safari; the core Three.js
+  // scene uses a plain group and does not wait for Spark initialization.
+  const spark = mobile ? new T.Group() : new SparkRenderer({
     renderer,
     encodeLinear: true,
     enableLod: true,
-    lodSplatCount: mobile ? 76000 : 140000,
-    lodRenderScale: mobile ? 2.1 : 1.5,
+    lodSplatCount: 140000,
+    lodRenderScale: 1.5,
     lodInflate: true,
     sortRadial: false,
-    maxStdDev: mobile ? 2.15 : 2.4,
-    minSortIntervalMs: mobile ? 48 : 36,
+    maxStdDev: 2.4,
+    minSortIntervalMs: 36,
   });
   spark.renderOrder = 4;
   scene.add(spark);
